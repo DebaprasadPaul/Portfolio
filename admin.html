@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Admin Dashboard</title>
+    <link rel="icon" type="image/jpeg" href="Profile Pic.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div class="admin-container">
+        <header class="admin-header">
+            <div class="header-logo">
+                <img src="Profile Pic.jpg" alt="Logo" class="admin-logo">
+                <h1>Portfolio Admin</h1>
+            </div>
+            <div>
+                <a href="index.html" class="btn btn-outline">Back to Portfolio</a>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <!-- Form to Add/Edit Project -->
+            <section class="admin-form-section">
+                <h2 id="formTitle">Add New Project</h2>
+                <form id="projectForm">
+                    <input type="hidden" id="projectId">
+
+                    <div class="form-group">
+                        <label for="projectTitle">Project Title (e.g. Project 01)</label>
+                        <input type="text" id="projectTitle" placeholder="Project 01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectHeadline">Headline</label>
+                        <input type="text" id="projectHeadline"
+                            placeholder="The Voltas Blueprint: Structural Analysis & DCF" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectSkills">Skills / Tech (Comma separated)</label>
+                        <input type="text" id="projectSkills"
+                            placeholder="DCF Model, Bottom-Up Analysis, Stress Testing" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectDescription">Short Description</label>
+                        <textarea id="projectDescription" rows="3"
+                            placeholder="A granular bottom-up structural analysis..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectReportUrl">Interactive Report URL</label>
+                        <input type="url" id="projectReportUrl"
+                            placeholder="https://debaprasadpaul.github.io/Voltas_Report/" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectGithubUrl">GitHub / Raw Model URL</label>
+                        <input type="url" id="projectGithubUrl"
+                            placeholder="https://github.com/debaprasadpaul/Voltas_Report" required>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Save Project</button>
+                        <button type="button" class="btn btn-outline" id="cancelBtn" style="display: none;">Cancel
+                            Edit</button>
+                    </div>
+                </form>
+                <div id="formFeedback" class="feedback-msg"></div>
+            </section>
+
+            <!-- List of Existing Projects -->
+            <section class="admin-list-section">
+                <h2>Manage Projects</h2>
+                <div class="loading-state" id="loadingState">Loading projects from Supabase...</div>
+                <div class="projects-list" id="adminProjectsList">
+                    <!-- Projects will be injected here by JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Admin Logic -->
+    <script src="admin.js"></script>
+</body>
+
+</html>
